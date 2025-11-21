@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA Negeri 1 Maju Jaya - Website Sekolah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'bounce-slow': 'bounce 2s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slider-image {
+            transition: transform 0.5s ease;
+        }
+        .slider-image:hover {
+            transform: scale(1.05);
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #1e40af, #0ea5e9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .slider-container {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .slider-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        .slider-slide.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="h-10 w-10 mr-3 bg-primary rounded-full flex items-center justify-center text-white">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-primary">SMA Negeri 1 Maju Jaya</h1>
+                    <p class="text-xs text-gray-600">Sekolah Berprestasi dan Berkarakter</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#beranda" class="text-primary hover:text-secondary font-medium transition duration-300">Beranda</a></li>
+                    <li><a href="#tentang" class="text-gray-600 hover:text-secondary font-medium transition duration-300">Tentang</a></li>
+                    <li><a href="#ppdb" class="text-gray-600 hover:text-secondary font-medium transition duration-300">PPDB</a></li>
+                    <li><a href="#galeri" class="text-gray-600 hover:text-secondary font-medium transition duration-300">Galeri</a></li>
+                    <li><a href="#prestasi" class="text-gray-600 hover:text-secondary font-medium transition duration-300">Prestasi</a></li>
+                    <li><a href="#kontak" class="text-gray-600 hover:text-secondary font-medium transition duration-300">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <button id="mobile-menu-button" class="md:hidden text-primary">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2 px-4 shadow-lg">
+            <ul class="space-y-2">
+                <li><a href="#beranda" class="block py-2 text-primary font-medium">Beranda</a></li>
+                <li><a href="#tentang" class="block py-2 text-gray-600">Tentang</a></li>
+                <li><a href="#ppdb" class="block py-2 text-gray-600">PPDB</a></li>
+                <li><a href="#galeri" class="block py-2 text-gray-600">Galeri</a></li>
+                <li><a href="#prestasi" class="block py-2 text-gray-600">Prestasi</a></li>
+                <li><a href="#kontak" class="block py-2 text-gray-600">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Slider Section -->
+    <section id="beranda" class="relative overflow-hidden">
+        <div class="slider-container">
+            <!-- Slide 1 - Gedung Sekolah -->
+            <div class="slider-slide active" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1126&q=80');">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="container mx-auto px-4 h-full flex items-center justify-center text-center text-white z-10 relative">
+                    <div>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fade-in">Selamat Datang di SMA Negeri 1 Maju Jaya</h1>
+                        <p class="text-xl mb-8 max-w-2xl mx-auto animate-slide-in">Mewujudkan generasi muda yang berprestasi, berkarakter, dan berwawasan global</p>
+                        <div class="flex flex-col md:flex-row justify-center gap-4">
+                            <a href="#ppdb" class="bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Daftar PPDB</a>
+                            <a href="#tentang" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Tentang Sekolah</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Kegiatan Belajar -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="container mx-auto px-4 h-full flex items-center justify-center text-center text-white z-10 relative">
+                    <div>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Pendidikan Berkualitas untuk Masa Depan Cerah</h1>
+                        <p class="text-xl mb-8 max-w-2xl mx-auto">Dengan kurikulum terbaru dan fasilitas lengkap untuk mendukung proses belajar mengajar</p>
+                        <div class="flex flex-col md:flex-row justify-center gap-4">
+                            <a href="#fasilitas" class="bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Lihat Fasilitas</a>
+                            <a href="#prestasi" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Prestasi Kami</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Kegiatan Ekstrakurikuler -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="container mx-auto px-4 h-full flex items-center justify-center text-center text-white z-10 relative">
+                    <div>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">PPDB 2024/2025 Telah Dibuka!</h1>
+                        <p class="text-xl mb-8 max-w-2xl mx-auto">Daftarkan diri Anda sekarang dan jadilah bagian dari keluarga besar SMA Negeri 1 Maju Jaya</p>
+                        <div class="flex flex-col md:flex-row justify-center gap-4">
+                            <a href="#ppdb" class="bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Daftar Sekarang</a>
+                            <a href="#jadwal" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Lihat Jadwal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Perpustakaan -->
+            <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+                <div class="absolute inset-0 bg-black/40"></div>
+                <div class="container mx-auto px-4 h-full flex items-center justify-center text-center text-white z-10 relative">
+                    <div>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4">Fasilitas Lengkap untuk Proses Belajar</h1>
+                        <p class="text-xl mb-8 max-w-2xl mx-auto">Dilengkapi dengan perpustakaan modern, laboratorium sains, dan fasilitas olahraga yang memadai</p>
+                        <div class="flex flex-col md:flex-row justify-center gap-4">
+                            <a href="#fasilitas" class="bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Lihat Fasilitas</a>
+                            <a href="#galeri" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">Galeri Sekolah</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Navigation -->
+        <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20">
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition duration-300 active"></button>
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition duration-300"></button>
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition duration-300"></button>
+            <button class="slider-dot w-3 h-3 rounded-full bg-white/70 hover:bg-white transition duration-300"></button>
+        </div>
+        
+        <!-- Slider Arrows -->
+        <button class="slider-prev absolute left-5 top-1/2 transform -translate-y-1/2 text-white text-3xl z-20 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-next absolute right-5 top-1/2 transform -translate-y-1/2 text-white text-3xl z-20 bg-black/30 hover:bg-black/50 rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
+            <a href="#tentang" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="floating">
+                    <div class="text-4xl font-bold mb-2">1,250+</div>
+                    <div class="text-lg">Siswa Aktif</div>
+                </div>
+                <div class="floating" style="animation-delay: 0.2s;">
+                    <div class="text-4xl font-bold mb-2">85+</div>
+                    <div class="text-lg">Guru Berpengalaman</div>
+                </div>
+                <div class="floating" style="animation-delay: 0.4s;">
+                    <div class="text-4xl font-bold mb-2">50+</div>
+                    <div class="text-lg">Prestasi Nasional</div>
+                </div>
+                <div class="floating" style="animation-delay: 0.6s;">
+                    <div class="text-4xl font-bold mb-2">25+</div>
+                    <div class="text-lg">Tahun Berdiri</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Tentang SMA Negeri 1 Maju Jaya</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-secondary mb-4">Visi & Misi</h3>
+                    <div class="mb-6">
+                        <h4 class="text-xl font-medium text-primary mb-2">Visi</h4>
+                        <p class="text-gray-700">"Menjadi sekolah unggulan yang menghasilkan lulusan berprestasi, berkarakter kuat, dan siap menghadapi tantangan global."</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-medium text-primary mb-2">Misi</h4>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Menyelenggarakan pendidikan berkualitas dengan kurikulum yang relevan</li>
+                            <li>Mengembangkan karakter peserta didik melalui pendidikan nilai-nilai luhur</li>
+                            <li>Mendorong pengembangan potensi akademik dan non-akademik siswa</li>
+                            <li>Membangun kerjasama dengan masyarakat dan dunia usaha/industri</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-semibold text-secondary mb-4" id="fasilitas">Fasilitas Sekolah</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-100 p-4 rounded-lg text-center card-hover">
+                            <i class="fas fa-book text-3xl text-primary mb-2"></i>
+                            <p class="font-medium">Perpustakaan Digital</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg text-center card-hover">
+                            <i class="fas fa-flask text-3xl text-primary mb-2"></i>
+                            <p class="font-medium">Laboratorium Lengkap</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg text-center card-hover">
+                            <i class="fas fa-wifi text-3xl text-primary mb-2"></i>
+                            <p class="font-medium">WiFi Area</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg text-center card-hover">
+                            <i class="fas fa-basketball-ball text-3xl text-primary mb-2"></i>
+                            <p class="font-medium">Lapangan Olahraga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fasilitas Slider -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-secondary mb-6 text-center">Fasilitas Kami</h3>
+                <div class="facility-slider relative overflow-hidden rounded-xl h-64 md:h-80">
+                    <div class="facility-slides flex transition-transform duration-500 ease-in-out">
+                        <div class="facility-slide min-w-full h-64 md:h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                            <div class="bg-black/40 h-full flex items-center justify-center">
+                                <div class="text-white text-center p-4">
+                                    <h4 class="text-2xl font-bold mb-2">Perpustakaan Modern</h4>
+                                    <p>Dilengkapi dengan koleksi buku terbaru dan area baca yang nyaman</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-slide min-w-full h-64 md:h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80')">
+                            <div class="bg-black/40 h-full flex items-center justify-center">
+                                <div class="text-white text-center p-4">
+                                    <h4 class="text-2xl font-bold mb-2">Laboratorium Sains</h4>
+                                    <p>Peralatan lengkap untuk praktikum fisika, kimia, dan biologi</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="facility-slide min-w-full h-64 md:h-80 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1190&q=80')">
+                            <div class="bg-black/40 h-full flex items-center justify-center">
+                                <div class="text-white text-center p-4">
+                                    <h4 class="text-2xl font-bold mb-2">Lapangan Olahraga</h4>
+                                    <p>Fasilitas olahraga lengkap untuk mendukung aktivitas fisik siswa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="facility-prev absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="facility-next absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 rounded-full w-10 h-10 flex items-center justify-center transition duration-300">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-gray-100 p-6 rounded-lg">
+                <h3 class="text-2xl font-semibold text-secondary mb-4">Prestasi Terbaru</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow card-hover">
+                        <div class="text-accent text-2xl mb-2"><i class="fas fa-trophy"></i></div>
+                        <h4 class="font-bold text-primary">Juara 1 Olimpiade Matematika</h4>
+                        <p class="text-sm text-gray-600">Tingkat Provinsi 2023</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow card-hover">
+                        <div class="text-accent text-2xl mb-2"><i class="fas fa-trophy"></i></div>
+                        <h4 class="font-bold text-primary">Juara 2 Debat Bahasa Inggris</h4>
+                        <p class="text-sm text-gray-600">Tingkat Nasional 2023</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow card-hover">
+                        <div class="text-accent text-2xl mb-2"><i class="fas fa-trophy"></i></div>
+                        <h4 class="font-bold text-primary">Juara 1 Lomba Karya Tulis Ilmiah</h4>
+                        <p class="text-sm text-gray-600">Tingkat Kota 2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PPDB Section -->
+    <section id="ppdb" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-4">Penerimaan Peserta Didik Baru (PPDB)</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Tahun Ajaran 2024/2025. Daftarkan diri Anda sekarang dan bergabunglah dengan keluarga besar SMA Negeri 1 Maju Jaya.</p>
+            
+            <!-- Countdown Timer -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8 text-center">
+                <h3 class="text-2xl font-semibold text-secondary mb-4" id="jadwal">Batas Waktu Pendaftaran</h3>
+                <div id="countdown" class="flex justify-center space-x-4 md:space-x-8">
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-lg p-4 w-20 h-20 flex items-center justify-center text-2xl font-bold">00</div>
+                        <div class="mt-2 text-gray-600">Hari</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-lg p-4 w-20 h-20 flex items-center justify-center text-2xl font-bold">00</div>
+                        <div class="mt-2 text-gray-600">Jam</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-lg p-4 w-20 h-20 flex items-center justify-center text-2xl font-bold">00</div>
+                        <div class="mt-2 text-gray-600">Menit</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-lg p-4 w-20 h-20 flex items-center justify-center text-2xl font-bold">00</div>
+                        <div class="mt-2 text-gray-600">Detik</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-2xl font-semibold text-secondary mb-4">Jadwal PPDB 2024</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Tahapan</th>
+                                <th class="py-3 px-4 text-left">Tanggal Mulai</th>
+                                <th class="py-3 px-4 text-left">Tanggal Selesai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Pendaftaran Online</td>
+                                <td class="py-3 px-4">1 Mei 2024</td>
+                                <td class="py-3 px-4">15 Juni 2024</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Verifikasi Berkas</td>
+                                <td class="py-3 px-4">16 Juni 2024</td>
+                                <td class="py-3 px-4">20 Juni 2024</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Pengumuman Hasil</td>
+                                <td class="py-3 px-4">25 Juni 2024</td>
+                                <td class="py-3 px-4">-</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">Daftar Ulang</td>
+                                <td class="py-3 px-4">26 Juni 2024</td>
+                                <td class="py-3 px-4">30 Juni 2024</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Form Pendaftaran -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-2xl font-semibold text-secondary mb-6">Formulir Pendaftaran</h3>
+                    
+                    <form id="ppdb-form" class="space-y-4">
+                        <div>
+                            <label for="nama" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="tempat_lahir" class="block text-gray-700 font-medium mb-2">Tempat Lahir</label>
+                                <input type="text" id="tempat_lahir" name="tempat_lahir" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                            <div>
+                                <label for="tanggal_lahir" class="block text-gray-700 font-medium mb-2">Tanggal Lahir</label>
+                                <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Jenis Kelamin</label>
+                            <div class="flex space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="jenis_kelamin" value="Laki-laki" class="text-primary focus:ring-primary" required>
+                                    <span class="ml-2">Laki-laki</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="jenis_kelamin" value="Perempuan" class="text-primary focus:ring-primary" required>
+                                    <span class="ml-2">Perempuan</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="alamat" class="block text-gray-700 font-medium mb-2">Alamat Lengkap</label>
+                            <textarea id="alamat" name="alamat" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="asal_sekolah" class="block text-gray-700 font-medium mb-2">Asal Sekolah</label>
+                                <input type="text" id="asal_sekolah" name="asal_sekolah" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                            <div>
+                                <label for="no_hp" class="block text-gray-700 font-medium mb-2">No. HP/WhatsApp</label>
+                                <input type="tel" id="no_hp" name="no_hp" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                            <div>
+                                <label for="jurusan" class="block text-gray-700 font-medium mb-2">Pilihan Jurusan</label>
+                                <select id="jurusan" name="jurusan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                    <option value="" disabled selected>Pilih Jurusan</option>
+                                    <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+                                    <option value="IPS">Ilmu Pengetahuan Sosial (IPS)</option>
+                                    <option value="Bahasa">Ilmu Bahasa dan Budaya</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="berkas" class="block text-gray-700 font-medium mb-2">Upload Berkas (Ijazah, Foto, dll.)</label>
+                            <input type="file" id="berkas" name="berkas" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" multiple>
+                            <p class="text-sm text-gray-500 mt-1">Format file: PDF, JPG, PNG (Maks. 5MB per file)</p>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="persetujuan" name="persetujuan" class="text-primary focus:ring-primary" required>
+                            <label for="persetujuan" class="ml-2 text-gray-700">Saya menyetujui syarat dan ketentuan PPDB</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:scale-105">Daftar Sekarang</button>
+                    </form>
+                </div>
+                
+                <!-- Informasi PPDB -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Persyaratan Pendaftaran</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Fotokopi akta kelahiran (2 lembar)</li>
+                            <li>Fotokopi kartu keluarga (2 lembar)</li>
+                            <li>Fotokopi ijazah SMP/sederajat yang telah dilegalisir (2 lembar)</li>
+                            <li>Fotokopi SKHUN/surat keterangan lulus (2 lembar)</li>
+                            <li>Pas foto 3x4 (4 lembar, background merah)</li>
+                            <li>Surat keterangan sehat dari dokter</li>
+                            <li>Fotokopi rapor SMP/sederajat semester 1-5 yang telah dilegalisir</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Kuota Penerimaan</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Jurusan IPA</span>
+                                    <span class="text-primary font-medium">120/200</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Jurusan IPS</span>
+                                    <span class="text-primary font-medium">90/180</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-gray-700">Jurusan Bahasa</span>
+                                    <span class="text-primary font-medium">40/100</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Biaya Pendidikan</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Biaya Pendaftaran</span>
+                                <span class="text-primary font-medium">Rp 150.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">SPP Bulanan</span>
+                                <span class="text-primary font-medium">Rp 200.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-700">Uang Gedung</span>
+                                <span class="text-primary font-medium">Rp 1.500.000</span>
+                            </div>
+                            <div class="border-t pt-2 mt-2">
+                                <div class="flex justify-between font-bold">
+                                    <span>Total Awal</span>
+                                    <span class="text-accent">Rp 1.850.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Galeri Sekolah</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Perpustakaan" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Laboratorium" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1190&q=80" alt="Lapangan Olahraga" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kelas" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Kegiatan Siswa" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aula Sekolah" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                    Lihat Galeri Lengkap
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi Section -->
+    <section id="prestasi" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Prestasi Sekolah</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-medal"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-2">15+</h3>
+                    <p class="text-gray-600">Prestasi Tingkat Nasional</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-trophy"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-2">35+</h3>
+                    <p class="text-gray-600">Prestasi Tingkat Provinsi</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-award"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-2">50+</h3>
+                    <p class="text-gray-600">Prestasi Tingkat Kota</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center card-hover">
+                    <div class="text-accent text-4xl mb-4"><i class="fas fa-star"></i></div>
+                    <h3 class="text-xl font-bold text-primary mb-2">100+</h3>
+                    <p class="text-gray-600">Prestasi Lainnya</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-2xl font-semibold text-secondary mb-6 text-center">Prestasi Terbaru</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="py-3 px-4 text-left">Nama Lomba</th>
+                                <th class="py-3 px-4 text-left">Tingkat</th>
+                                <th class="py-3 px-4 text-left">Peringkat</th>
+                                <th class="py-3 px-4 text-left">Tahun</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Olimpiade Matematika</td>
+                                <td class="py-3 px-4">Provinsi</td>
+                                <td class="py-3 px-4">Juara 1</td>
+                                <td class="py-3 px-4">2023</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Debat Bahasa Inggris</td>
+                                <td class="py-3 px-4">Nasional</td>
+                                <td class="py-3 px-4">Juara 2</td>
+                                <td class="py-3 px-4">2023</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td class="py-3 px-4">Lomba Karya Tulis Ilmiah</td>
+                                <td class="py-3 px-4">Kota</td>
+                                <td class="py-3 px-4">Juara 1</td>
+                                <td class="py-3 px-4">2023</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">Festival Seni Siswa</td>
+                                <td class="py-3 px-4">Provinsi</td>
+                                <td class="py-3 px-4">Juara 3</td>
+                                <td class="py-3 px-4">2023</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-12">Hubungi Kami</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="bg-gray-100 rounded-xl shadow-lg p-6 mb-6">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Alamat</h4>
+                                    <p class="text-gray-600">Jl. Pendidikan No. 123, Kel. Maju Jaya, Kec. Cerdas, Kota Pintar, 12345</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-primary text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Telepon</h4>
+                                    <p class="text-gray-600">(021) 1234-5678</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-primary text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600">info@sman1majujaya.sch.id</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-primary text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Jam Operasional</h4>
+                                    <p class="text-gray-600">Senin - Jumat: 07.00 - 16.00 WIB</p>
+                                    <p class="text-gray-600">Sabtu: 08.00 - 14.00 WIB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-xl shadow-lg p-6">
+                        <h3 class="text-2xl font-semibold text-secondary mb-4">Lokasi Sekolah</h3>
+                        <div class="bg-gray-300 h-64 rounded-lg flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt text-4xl text-primary mb-2"></i>
+                                <p class="text-gray-600">Peta Lokasi SMA Negeri 1 Maju Jaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-100 rounded-xl shadow-lg p-6">
+                    <h3 class="text-2xl font-semibold text-secondary mb-6">Kirim Pesan</h3>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nama_pesan" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                                <input type="text" id="nama_pesan" name="nama_pesan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                            <div>
+                                <label for="email_pesan" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email_pesan" name="email_pesan" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subjek" class="block text-gray-700 font-medium mb-2">Subjek</label>
+                            <input type="text" id="subjek" name="subjek" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label for="pesan" class="block text-gray-700 font-medium mb-2">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 transform hover:scale-105">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">SMA Negeri 1 Maju Jaya</h3>
+                    <p class="text-gray-200">Sekolah berprestasi dan berkarakter yang menghasilkan lulusan unggul dan berakhlak mulia.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#beranda" class="text-gray-200 hover:text-white transition">Beranda</a></li>
+                        <li><a href="#tentang" class="text-gray-200 hover:text-white transition">Tentang</a></li>
+                        <li><a href="#ppdb" class="text-gray-200 hover:text-white transition">PPDB</a></li>
+                        <li><a href="#galeri" class="text-gray-200 hover:text-white transition">Galeri</a></li>
+                        <li><a href="#kontak" class="text-gray-200 hover:text-white transition">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Program</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Kurikulum</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Ekstrakurikuler</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Program Beasiswa</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Kegiatan Siswa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-200 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-200 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-200 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-200 hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-200">Download Aplikasi:</p>
+                        <div class="flex space-x-2 mt-2">
+                            <button class="bg-black text-white px-3 py-1 rounded text-sm flex items-center">
+                                <i class="fab fa-apple mr-1"></i> App Store
+                            </button>
+                            <button class="bg-black text-white px-3 py-1 rounded text-sm flex items-center">
+                                <i class="fab fa-google-play mr-1"></i> Play Store
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-600 mt-8 pt-6 text-center text-gray-300">
+                <p>&copy; 2024 SMA Negeri 1 Maju Jaya. Semua hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-5 right-5 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Hero Slider
+        const heroSlides = document.querySelectorAll('.slider-slide');
+        const heroDots = document.querySelectorAll('.slider-dot');
+        const heroPrev = document.querySelector('.slider-prev');
+        const heroNext = document.querySelector('.slider-next');
+        let currentHeroSlide = 0;
+
+        function showHeroSlide(index) {
+            heroSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            heroDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+                dot.classList.toggle('bg-white', i === index);
+                dot.classList.toggle('bg-white/70', i !== index);
+            });
+            currentHeroSlide = index;
+        }
+
+        heroPrev.addEventListener('click', () => {
+            let newIndex = currentHeroSlide - 1;
+            if (newIndex < 0) newIndex = heroSlides.length - 1;
+            showHeroSlide(newIndex);
+        });
+
+        heroNext.addEventListener('click', () => {
+            let newIndex = currentHeroSlide + 1;
+            if (newIndex >= heroSlides.length) newIndex = 0;
+            showHeroSlide(newIndex);
+        });
+
+        heroDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                showHeroSlide(i);
+            });
+        });
+
+        // Auto advance hero slider
+        setInterval(() => {
+            let newIndex = currentHeroSlide + 1;
+            if (newIndex >= heroSlides.length) newIndex = 0;
+            showHeroSlide(newIndex);
+        }, 5000);
+
+        // Facility Slider
+        const facilitySlides = document.querySelector('.facility-slides');
+        const facilityPrev = document.querySelector('.facility-prev');
+        const facilityNext = document.querySelector('.facility-next');
+        let currentFacilitySlide = 0;
+        const facilitySlideCount = document.querySelectorAll('.facility-slide').length;
+
+        function showFacilitySlide(index) {
+            facilitySlides.style.transform = `translateX(-${index * 100}%)`;
+            currentFacilitySlide = index;
+        }
+
+        facilityPrev.addEventListener('click', () => {
+            let newIndex = currentFacilitySlide - 1;
+            if (newIndex < 0) newIndex = facilitySlideCount - 1;
+            showFacilitySlide(newIndex);
+        });
+
+        facilityNext.addEventListener('click', () => {
+            let newIndex = currentFacilitySlide + 1;
+            if (newIndex >= facilitySlideCount) newIndex = 0;
+            showFacilitySlide(newIndex);
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('June 15, 2024 23:59:59').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+
+            if (timeLeft < 0) {
+                document.getElementById('countdown').innerHTML = '<div class="text-2xl font-bold text-primary">Pendaftaran Telah Ditutup</div>';
+                return;
+            }
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.querySelectorAll('#countdown > div:nth-child(1) > div')[0].textContent = days.toString().padStart(2, '0');
+            document.querySelectorAll('#countdown > div:nth-child(2) > div')[0].textContent = hours.toString().padStart(2, '0');
+            document.querySelectorAll('#countdown > div:nth-child(3) > div')[0].textContent = minutes.toString().padStart(2, '0');
+            document.querySelectorAll('#countdown > div:nth-child(4) > div')[0].textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Form Submission
+        document.getElementById('ppdb-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Simple validation
+            if (!data.persetujuan) {
+                alert('Anda harus menyetujui syarat dan ketentuan PPDB');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For this example, we'll just show a success message
+            alert('Pendaftaran berhasil! Data Anda telah diterima. Silakan tunggu informasi lebih lanjut melalui email atau WhatsApp.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Contact Form Submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, you would send this data to a server
+            alert('Pesan Anda telah berhasil dikirim! Kami akan merespons secepatnya.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Update kuota penerimaan secara dinamis (hanya simulasi)
+        function updateKuota() {
+            const kuotaElements = document.querySelectorAll('.flex.justify-between.mb-1 span:last-child');
+            
+            kuotaElements.forEach((element, index) => {
+                const currentValue = parseInt(element.textContent.split('/')[0]);
+                const maxValue = parseInt(element.textContent.split('/')[1]);
+                
+                // Simulate random increase
+                if (currentValue < maxValue && Math.random() > 0.7) {
+                    const newValue = Math.min(currentValue + Math.floor(Math.random() * 3) + 1, maxValue);
+                    element.textContent = `${newValue}/${maxValue}`;
+                    
+                    // Update progress bar
+                    const progressBar = element.parentElement.nextElementSibling.querySelector('div');
+                    const percentage = (newValue / maxValue) * 100;
+                    progressBar.style.width = `${percentage}%`;
+                }
+            });
+        }
+
+        // Update kuota every 10 seconds
+        setInterval(updateKuota, 10000);
+
+        // Initialize sliders
+        showHeroSlide(0);
+        showFacilitySlide(0);
+    </script>
+</body>
+</html>
